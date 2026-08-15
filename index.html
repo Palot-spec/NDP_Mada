@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NDP Mada · Téléphones, Ordis & Accessoires</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #e5e5e5;
+        }
+
+        .top-bar {
+            background: #0a0a0a;
+            padding: 0.6rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #1f1f1f;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo i {
+            color: #d4a373;
+            font-size: 2rem;
+        }
+        .logo span {
+            background: #1a1a1a;
+            padding: 0 10px;
+            border-radius: 30px;
+            border-left: 3px solid #d4a373;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: #1a1a1a;
+            border-radius: 60px;
+            padding: 0.2rem 0.2rem 0.2rem 1.2rem;
+            border: 1px solid #333;
+            flex: 1;
+            max-width: 450px;
+            margin: 0 0.8rem;
+        }
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: #e5e5e5;
+            padding: 0.4rem 0;
+            flex: 1;
+            outline: none;
+            font-size: 0.9rem;
+        }
+        .search-bar input::placeholder {
+            color: #666;
+        }
+        .search-bar button {
+            background: #d4a373;
+            border: none;
+            color: #0a0a0a;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+        .search-bar button:hover {
+            background: #e0b68b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #ffffff;
+            border-bottom-color: #d4a373;
+        }
+        .nav-links .active {
+            color: #ffffff;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .contact-info i {
+            color: #d4a373;
+            margin-right: 4px;
+        }
+        .contact-info a {
+            color: #c0c0c0;
+            text-decoration: none;
+        }
+        .contact-info a:hover {
+            color: white;
+        }
+
+        .hero {
+            background: linear-gradient(145deg, #0a0a0a 0%, #1a1a1a 100%);
+            padding: 2rem 2rem 1.5rem;
+            text-align: center;
+            border-bottom: 2px solid #2a2a2a;
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            color: #f0f0f0;
+        }
+        .hero h1 i {
+            color: #d4a373;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+            max-width: 700px;
+            margin: 0.3rem auto 0.8rem;
+        }
+        .hero .livraison-badge {
+            background: #1f2a1f;
+            color: #b8d9b8;
+            padding: 0.4rem 2rem;
+            border-radius: 40px;
+            display: inline-block;
+            border: 1px solid #3a5a3a;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .hero .livraison-badge i {
+            margin-right: 8px;
+            color: #8bc34a;
+        }
+
+        .free-shipping-banner {
+            background: #141414;
+            border: 1px solid #2a2a2a;
+            padding: 0.6rem 2rem;
+            margin: 0 2rem 1.5rem 2rem;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-weight: 600;
+            color: #d4d4d4;
+            font-size: 0.95rem;
+        }
+        .free-shipping-banner i {
+            color: #d4a373;
+            font-size: 1.2rem;
+        }
+
+        .page-section {
+            display: block;
+        }
+        .page-section.hidden {
+            display: none;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 1.5rem 2rem 0.8rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 5px solid #d4a373;
+            padding-left: 1rem;
+            color: #ececec;
+        }
+        .section-title .count {
+            font-size: 0.8rem;
+            color: #888;
+            font-weight: 400;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            padding: 0 2rem 1.5rem 2rem;
+        }
+
+        .product-card {
+            background: #141414;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1rem;
+            border: 1px solid #282828;
+            transition: 0.25s;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: #d4a373;
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.7);
+        }
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 1rem;
+            background: #222;
+            margin-bottom: 0.6rem;
+        }
+        .product-card .badge-offre {
+            background: #2a1a1a;
+            color: #e8b4b4;
+            padding: 0.15rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            display: inline-block;
+            margin-bottom: 0.2rem;
+            border: 1px solid #4a2a2a;
+            width: fit-content;
+        }
+        .product-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #f0f0f0;
+        }
+        .product-card .desc {
+            color: #a0a0a0;
+            font-size: 0.85rem;
+            margin: 0.2rem 0 0.4rem;
+            flex: 1;
+        }
+        .product-card .price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #d4a373;
+        }
+        .product-card .old-price {
+            color: #666;
+            text-decoration: line-through;
+            font-size: 0.85rem;
+            margin-left: 6px;
+            font-weight: 400;
+        }
+        .product-card .actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            background: #222;
+            padding: 0.4rem 1rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #e0e0e0;
+            border: 1px solid #333;
+        }
+        .btn-primary {
+            background: #d4a373;
+            color: #0a0a0a;
+            border-color: #d4a373;
+        }
+        .btn-primary:hover {
+            background: #e0b68b;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #d4a373;
+            color: #d4a373;
+        }
+        .btn-outline:hover {
+            background: #d4a373;
+            color: #0a0a0a;
+        }
+        .btn-success {
+            background: #2d5a2d;
+            color: #d4f0d4;
+            border-color: #3a7a3a;
+        }
+        .btn-success:hover {
+            background: #3a7a3a;
+        }
+        .btn-warning {
+            background: #5a4a2a;
+            color: #f0e0c0;
+            border-color: #7a6a3a;
+        }
+        .btn-warning:hover {
+            background: #7a6a3a;
+        }
+        .btn-danger {
+            background: #5a2a2a;
+            color: #f0c0c0;
+            border-color: #7a3a3a;
+        }
+        .btn-danger:hover {
+            background: #7a3a3a;
+        }
+        .btn-sm {
+            padding: 0.25rem 0.8rem;
+            font-size: 0.75rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            font-size: 1.1rem;
+            grid-column: 1 / -1;
+        }
+
+        .cart-section,
+        .orders-section {
+            background: #0f0f0f;
+            margin: 1.5rem 2rem;
+            padding: 1.5rem 2rem;
+            border-radius: 2rem;
+            border: 1px solid #282828;
+        }
+        .cart-header,
+        .orders-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 2px dashed #282828;
+            padding-bottom: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+        .cart-header h2 i,
+        .orders-header h2 i {
+            color: #d4a373;
+            margin-right: 8px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #222;
+        }
+        .cart-item:last-child {
+            border: none;
+        }
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .cart-item-info i {
+            font-size: 1.5rem;
+            width: 2rem;
+            color: #d4a373;
+        }
+        .cart-total {
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-align: right;
+            margin-top: 0.8rem;
+            color: #d4a373;
+        }
+
+        .orders-list .order {
+            background: #181818;
+            padding: 0.6rem 1rem;
+            border-radius: 1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #d4a373;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            background: #080808;
+            border-top: 2px solid #1f1f1f;
+            padding: 1.2rem 2rem;
+            margin-top: 2rem;
+            border-radius: 2rem 2rem 0 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer .contact-block {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .footer .contact-block div {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .footer .contact-block i {
+            color: #d4a373;
+            font-size: 1rem;
+            width: 1.5rem;
+        }
+        .footer a {
+            color: #b0b0b0;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+        .footer a:hover {
+            color: white;
+        }
+        .footer .copy {
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+            .search-bar {
+                max-width: 100%;
+                margin: 0.3rem 0;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .contact-info {
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .cart-section,
+            .orders-section {
+                margin: 1rem;
+                padding: 1rem;
+            }
+            .product-grid {
+                padding: 0 1rem 1rem;
+                gap: 1rem;
+            }
+            .section-title {
+                margin: 1rem 1rem 0.5rem 1rem;
+                font-size: 1.3rem;
+            }
+            .footer {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+            .footer .contact-block {
+                justify-content: center;
+            }
+            .free-shipping-banner {
+                margin: 0.5rem 1rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="top-bar">
+        <div class="logo">
+            <i class="fas fa-paw"></i>
+            <span>NDP Mada</span>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Rechercher un produit..." onkeyup="searchProducts()">
+            <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active" onclick="showSection('accueil')"><i class="fas fa-home"></i> Accueil</a>
+            <a href="#" onclick="showSection('phones')"><i class="fas fa-mobile-alt"></i> Téléphones</a>
+            <a href="#" onclick="showSection('laptops')"><i class="fas fa-laptop"></i> Ordinateurs</a>
+            <a href="#" onclick="showSection('accessories')"><i class="fas fa-headphones"></i> Accessoires</a>
+            <a href="#" onclick="showSection('orders')"><i class="fas fa-clipboard-list"></i> Commandes</a>
+            <a href="#" onclick="showSection('cart')"><i class="fas fa-shopping-cart"></i> Panier</a>
+        </div>
+        <div class="contact-info">
+            <span><i class="fas fa-envelope"></i> <a href="mailto:ndpmada@gmail.com">ndpmada@gmail.com</a></span>
+            <span><i class="fas fa-phone-alt"></i> <a href="tel:+261326266728">+261 32 62 667 28</a></span>
+            <span><i class="fas fa-phone-alt"></i> <a href="tel:+261387382843">+261 38 73 828 43</a></span>
+        </div>
+    </header>
+
+    <!-- ACCUEIL -->
+    <div id="accueil" class="page-section">
+        <section class="hero">
+            <h1><i class="fas fa-paw"></i> NDP Mada</h1>
+            <p>Les meilleurs téléphones, ordinateurs et accessoires. Qualité & prix imbattables.</p>
+            <div class="livraison-badge">
+                <i class="fas fa-truck"></i> Livraison GRATUITE partout à Madagascar
+            </div>
+        </section>
+        <div class="free-shipping-banner">
+            <i class="fas fa-gift"></i> OFFRE SPÉCIALE : Livraison gratuite sur tout le site !
+            <i class="fas fa-shipping-fast"></i>
+        </div>
+
+        <!-- TÉLÉPHONES sur ACCUEIL (extraits) -->
+        <h2 class="section-title"><i class="fas fa-mobile-alt"></i> Téléphones <span class="count">(extraits)</span></h2>
+        <div class="product-grid" id="accueil-phones"></div>
+
+        <!-- ORDINATEURS sur ACCUEIL (extraits) -->
+        <h2 class="section-title"><i class="fas fa-laptop"></i> Ordinateurs <span class="count">(extraits)</span></h2>
+        <div class="product-grid" id="accueil-laptops"></div>
+
+        <!-- ACCESSOIRES sur ACCUEIL (extraits) -->
+        <h2 class="section-title"><i class="fas fa-headphones"></i> Accessoires <span class="count">(extraits)</span></h2>
+        <div class="product-grid" id="accueil-accessories"></div>
+    </div>
+
+    <!-- TÉLÉPHONES PAGE -->
+    <div id="phones" class="page-section hidden">
+        <h2 class="section-title"><i class="fas fa-mobile-alt"></i> Tous les Téléphones</h2>
+        <div class="product-grid" id="phones-grid"></div>
+    </div>
+
+    <!-- ORDINATEURS PAGE -->
+    <div id="laptops" class="page-section hidden">
+        <h2 class="section-title"><i class="fas fa-laptop"></i> Tous les Ordinateurs</h2>
+        <div class="product-grid" id="laptops-grid"></div>
+    </div>
+
+    <!-- ACCESSOIRES PAGE -->
+    <div id="accessories" class="page-section hidden">
+        <h2 class="section-title"><i class="fas fa-headphones"></i> Tous les Accessoires</h2>
+        <div class="product-grid" id="accessories-grid"></div>
+    </div>
+
+    <!-- PANIER -->
+    <div id="cart" class="page-section hidden">
+        <div class="cart-section">
+            <div class="cart-header">
+                <h2><i class="fas fa-shopping-cart"></i> Mon Panier</h2>
+                <span style="background:#d4a373; color:#0a0a0a; padding:0.2rem 1.2rem; border-radius:30px; font-weight:700; font-size:0.9rem;">
+                    <span id="cart-count">0</span> article(s)
+                </span>
+            </div>
+            <div id="cart-items">
+                <p style="color:#666; text-align:center; padding:0.5rem 0;">Votre panier est vide.</p>
+            </div>
+            <div class="cart-total">
+                Total : <span id="total-price">0</span> Ar
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 0.8rem; flex-wrap: wrap;">
+                <button class="btn btn-success" onclick="checkout()"><i class="fas fa-check-circle"></i> Passer commande</button>
+                <button class="btn btn-warning" onclick="clearCart()"><i class="fas fa-trash-alt"></i> Vider le panier</button>
+            </div>
+            <p style="margin-top:0.5rem; font-size:0.9rem; color:#8bc34a;"><i class="fas fa-truck"></i> Livraison gratuite automatique</p>
+        </div>
+    </div>
+
+    <!-- COMMANDES -->
+    <div id="orders" class="page-section hidden">
+        <div class="orders-section">
+            <div class="orders-header">
+                <h2><i class="fas fa-clipboard-list"></i> Mes commandes</h2>
+                <span style="font-size:0.9rem; color:#888;"><i class="fas fa-history"></i> Historique</span>
+            </div>
+            <div id="orders-list" class="orders-list">
+                <div class="order"><span><i class="fas fa-box" style="margin-right:8px;"></i> #CMD-001 · Smartphone X Pro</span> <span><strong>2 699 000 Ar</strong> · <span style="color:#8bc34a;">livrée</span></span></div>
+                <div class="order"><span><i class="fas fa-box" style="margin-right:8px;"></i> #CMD-002 · Casque Pro + PowerBank</span> <span><strong>354 000 Ar</strong> · <span style="color:#d4a373;">en cours</span></span></div>
+            </div>
+            <p style="margin-top:0.8rem; font-size:0.9rem; display:flex; gap:16px; flex-wrap:wrap; color:#aaa;">
+                <span><i class="fas fa-envelope" style="color:#d4a373;"></i> Confirmation par email : ndpmada@gmail.com</span>
+                <span><i class="fas fa-phone" style="color:#d4a373;"></i> Support : +261 32 62 667 28</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="copy">© 2026 NDP Mada · Vente en ligne Madagascar</div>
+        <div class="contact-block">
+            <div><i class="fas fa-envelope"></i> <a href="mailto:ndpmada@gmail.com">ndpmada@gmail.com</a></div>
+            <div><i class="fas fa-phone-alt"></i> <a href="tel:+261326266728">+261 32 62 667 28</a></div>
+            <div><i class="fas fa-phone-alt"></i> <a href="tel:+261387382843">+261 38 73 828 43</a></div>
+            <div><i class="fas fa-truck"></i> Livraison gratuite</div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== DONNÉES PRODUITS =====
+        const allProducts = {
+            phones: [
+                { name: 'Smartphone X Pro', desc: '6.8" AMOLED, 256Go, 5G, triple APN 108MP', price: 2699000, oldPrice: 3149000, img: 'https://images.unsplash.com/photo-1603184017968-953f59cd2e37?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dCVDMyVBOWwlQzMlQTlwaG9uZSUzQXNtYXJ0cGhvbmUlMjBYJTIwcHJvfGVufDB8fDB8fHww', badge: 'Offre éclair' },
+                { name: 'Galaxy S24', desc: '6.7" Dynamic, 512Go, Snapdragon 8 Gen 3', price: 2997000, oldPrice: 3597000, img: 'https://images.unsplash.com/photo-1738830234395-a351829a1c7b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dCVDMyVBOWwlQzMlQTlwaG9uZSUzQWdhbGF4eSUyMHMyNHxlbnwwfHwwfHx8MA%3D%3D', badge: 'Premium' },
+                { name: 'OnePlus 12', desc: '6.82" LTPO, 16Go, 256Go, Snapdragon 8 Gen 3', price: 2849000, oldPrice: 0, img: 'https://images.unsplash.com/photo-1637190909375-85cd40d14161?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dCVDMyVBOWwlQzMlQTlwaG9uZSUzQW9uZSUyMHBsdXN8ZW58MHx8MHx8fDA%3D', badge: 'Nouveau' },
+                { name: 'Xiaomi 14 Pro', desc: '6.73" AMOLED, 512Go, Leica APN, 120W charge', price: 2549000, oldPrice: 2999000, img: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dCVDMyVBOWwlQzMlQTlwaG9uZSUzQXhpYW9taSUyMDE0JTIwcHJvfGVufDB8fDB8fHww', badge: '-15%' },
+                { name: 'iPhone 15 Pro Max', desc: '6.7" OLED, A17 Pro, 256Go, APN 48MP', price: 5999000, oldPrice: 6499000, img: 'https://images.unsplash.com/photo-1726587912121-ea21fcc57ff8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dCVDMyVBOWwlQzMlQTlwaG9uZSUzQWlwaG9uZSUyMDE1JTIwcHJvfGVufDB8fDB8fHww', badge: 'Apple' },
+                { name: 'Google Pixel 8 Pro', desc: '6.7" LTPO, 128Go, Tensor G3, APN 50MP', price: 2399000, oldPrice: 2799000, img: 'https://images.unsplash.com/photo-1659941451212-3958a146611c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fHQlQzMlQTlsJUMzJUE5cGhvbmUlM0Fnb29nbGUlMjBwaXhlbCUyMDh8ZW58MHx8MHx8fDA%3D', badge: 'Photo pro' },
+                { name: 'Oppo Find X7', desc: '6.78" AMOLED, 256Go, MediaTek Dimensity 9300', price: 2199000, oldPrice: 2499000, img: 'https://images.unsplash.com/photo-1662718870583-178b82eb74ca?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8dCVDMyVBOWwlQzMlQTlwaG9uZSUzQW9wcG8lMjBmaW5kJTIwWDd8ZW58MHx8MHx8fDA%3D', badge: 'Flash' },
+                { name: 'Honor Magic 6', desc: '6.8" OLED, 512Go, Snapdragon 8 Gen 3', price: 2899000, oldPrice: 0, img: 'https://images.unsplash.com/photo-1760708368766-1d36cd72591e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8dCVDMyVBOWwlQzMlQTlwaG9uZSUzQWhvbm9yfGVufDB8fDB8fHww', badge: 'Top vente' },
+                { name: 'Phone 14 Ultra', desc: '6.1" OLED, 128Go, A16, appareil 48MP', price: 2247000, oldPrice: 2470000, img: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8dCVDMyVBOWwlQzMlQTlwaG9uZSUzQWlwaG9uZSUyMDE0JTIwdWx0cmF8ZW58MHx8MHx8fDA%3D', badge: '-9%' },
+                { name: 'Motorola Edge 40', desc: '6.55" OLED, 8Go, 256Go, 5G, APN 50MP', price: 1599000, oldPrice: 1999000, img: 'https://images.unsplash.com/photo-1730226930392-ee82f499c867?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fHQlQzMlQTlsJUMzJUE5cGhvbmUlM0Ftb3Rvcm9sYSUyMGVkZ2UlMjA0MHxlbnwwfHwwfHx8MA%3D%3D', badge: '-20%' },
+                { name: 'Sony Xperia 1 V', desc: '6.5" 4K OLED, 12Go, 256Go, APN 48MP', price: 3499000, oldPrice: 3999000, img: 'https://images.unsplash.com/photo-1695435478239-0828b8bfc8c1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dCVDMyVBOWwlQzMlQTlwaG9uZSUzQXNvbnklMjB4cGVyaWF8ZW58MHx8MHx8fDA%3D', badge: 'Sony' },
+                { name: 'ASUS Zenfone 10', desc: '5.9" AMOLED, 16Go, 256Go, Snapdragon 8 Gen 2', price: 2199000, oldPrice: 0, img: 'https://images.unsplash.com/photo-1732020883998-24e6c14fd00d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dCVDMyVBOWwlQzMlQTlwaG9uZSUzQWFzdXMlMjB6ZW5mb25lfGVufDB8fDB8fHww', badge: 'Compact' },
+                { name: 'Tecno Camon 20', desc: '6.67" AMOLED, 8Go, 256Go, APN 64MP', price: 899000, oldPrice: 1099000, img: 'https://images.unsplash.com/photo-1730134416692-f7d1a1648b79?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dCVDMyVBOWwlQzMlQTlwaG9uZSUzQXRlY25vJTIwY2Ftb258ZW58MHx8MHx8fDA%3D', badge: 'Économique' },
+                { name: 'Infinix Zero 30', desc: '6.78" AMOLED, 12Go, 256Go, APN 108MP', price: 999000, oldPrice: 0, img: 'https://images.unsplash.com/photo-1729338973453-484e67df7c89?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dCVDMyVBOWwlQzMlQTlwaG9uZSUzQWluZmluaXglMjB6ZXJvJTIwMzB8ZW58MHx8MHx8fDA%3D', badge: 'Nouveau' }
+            ],
+            laptops: [
+                { name: 'UltraBook Pro', desc: 'Intel i7, 16Go, SSD 1To, 14" 4K', price: 3897000, oldPrice: 4497000, img: 'https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=400&h=300&fit=crop&crop=center', badge: 'Meilleure vente' },
+                { name: 'Gamer Station', desc: 'Ryzen 7, RTX 4060, 32Go, 1To NVMe', price: 4797000, oldPrice: 0, img: 'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&h=300&fit=crop&crop=center', badge: 'Offre limitée' },
+                { name: 'MacBook Air M3', desc: 'M3, 16Go, 512Go SSD, 13.6" Liquid Retina', price: 5499000, oldPrice: 5999000, img: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=300&fit=crop&crop=center', badge: 'Apple' },
+                { name: 'Dell XPS 16', desc: 'Intel Ultra 9, 32Go, SSD 1To, 16" OLED', price: 6299000, oldPrice: 6999000, img: 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=400&h=300&fit=crop&crop=center', badge: 'Pro' },
+                { name: 'HP Spectre x360', desc: 'Intel i7, 16Go, 1To SSD, 16" tactile 4K', price: 4999000, oldPrice: 5499000, img: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=400&h=300&fit=crop&crop=center', badge: '2-en-1' },
+                { name: 'Lenovo ThinkPad X1', desc: 'Intel i7, 32Go, 1To SSD, 14" 4K', price: 4199000, oldPrice: 0, img: 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400&h=300&fit=crop&crop=center', badge: 'Business' },
+                { name: 'ASUS ROG Zephyrus', desc: 'Ryzen 9, RTX 4070, 32Go, 1To SSD', price: 5999000, oldPrice: 6999000, img: 'https://images.unsplash.com/photo-1593642702749-b7d2a804fbcf?w=400&h=300&fit=crop&crop=center', badge: 'Gaming' },
+                { name: 'Microsoft Surface Laptop', desc: 'Intel i7, 16Go, 512Go SSD, 13.5" touch', price: 3999000, oldPrice: 0, img: 'https://plus.unsplash.com/premium_photo-1681302547899-9339f12aca53?w=700&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8c3VyZmFjZSUyMGxhcHRvcHxlbnwwfHwwfHx8MA%3D%3D', badge: 'Surface' },
+                { name: 'Acer Swift Edge', desc: 'AMD Ryzen 7, 16Go, 1To SSD, 16" 4K', price: 3699000, oldPrice: 4199000, img: 'https://images.unsplash.com/photo-1693206578601-21cdc341d2c8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YWNlciUyMG9yZGluYXRldXJ8ZW58MHx8MHx8fDA%3D', badge: 'Léger' },
+                { name: 'MSI Stealth 16', desc: 'Intel i9, RTX 4080, 32Go, 2To SSD', price: 7999000, oldPrice: 8999000, img: 'https://images.unsplash.com/photo-1617294864710-bb97f05457f4?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8TVNJJTIwc3RlYWx0aCUyMDE2fGVufDB8fDB8fHww', badge: 'Ultra gaming' },
+                { name: 'Razer Blade 16', desc: 'Intel i9, RTX 4090, 32Go, 2To SSD', price: 8999000, oldPrice: 9999000, img: 'https://images.unsplash.com/photo-1605134513573-384dcf99a44c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8cmF6ZXIlMjBibGFkZSUyMG9yZGluYXRldXJ8ZW58MHx8MHx8fDA%3D', badge: 'Premium' },
+                { name: 'Gigabyte Aorus 17', desc: 'Intel i7, RTX 4070, 16Go, 1To SSD', price: 4999000, oldPrice: 0, img: 'https://images.unsplash.com/photo-1706102817459-5463841848ab?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGdpZ2FieXRlJTIwYW9ydXMlMjBvcmRpbmF0ZXVyfGVufDB8fDB8fHww', badge: 'Gaming' },
+                { name: 'LG Gram 17', desc: 'Intel i7, 16Go, 1To SSD, 17" 4K, ultra léger', price: 4599000, oldPrice: 5199000, img: 'https://images.unsplash.com/photo-1664454217818-11e5baf60205?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fExHJTIwZ3JhbSUyMDclMjBvcmRpbmF0ZXVyfGVufDB8fDB8fHww', badge: 'Ultra léger' },
+                { name: 'Samsung Galaxy Book 4', desc: 'Intel i7, 16Go, 512Go SSD, 16" AMOLED', price: 4299000, oldPrice: 4799000,img: 'https://images.unsplash.com/photo-1654852360714-3899af1f5be7?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8c2Ftc3VuZyUyMGdhbGF4eSUyMGJvb2slMjA0JTIwb3JkaW5hdGV1cnxlbnwwfHwwfHx8MA%3D%3D', badge: 'Samsung' },
+                { name: 'Huawei MateBook 16', desc: 'AMD Ryzen 7, 16Go, 1To SSD, 16" 3K', price: 3899000, oldPrice: 0, img: 'https://images.unsplash.com/photo-1704360856674-b42e091ffa33?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aHVhd2VpJTIwbWF0ZWJvb2slMjAxNnxlbnwwfHwwfHx8MA%3D%3D', badge: 'Huawei' }
+            ],
+            accessories: [
+                { name: 'Casque Pro ANC', desc: 'Réduction bruit, 40h, Bluetooth 5.2', price: 237000, oldPrice: 387000, img: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&h=300&fit=crop&crop=center', badge: '-23%' },
+                { name: 'PowerBank 20000mAh', desc: 'Charge rapide 65W, 2 USB-C + USB-A', price: 117000, oldPrice: 0, img: 'https://images.unsplash.com/photo-1586253634019-c77872f966f0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8YWNjZXNzb2lyZSUyMGluZm9ybWF0aXF1ZSUyMHBvd2VyJTIwYmFua3xlbnwwfHwwfHx8MA%3D%3D', badge: 'Éclair' },
+                { name: 'Souris Gaming', desc: 'Filaire, 16000 DPI, RGB, 8 boutons', price: 87000, oldPrice: 0, img: 'https://images.unsplash.com/photo-1632160871990-be30194885aa?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGFjY2Vzc29pcmUlMjBpbmZvcm1hdGlxdWUlMjBzb3VyaXMlMjBnYW1pbmd8ZW58MHx8MHx8fDA%3D', badge: 'Gaming' },
+                { name: 'Écouteurs TWS Pro', desc: 'Bluetooth 5.3, ANC, 30h autonomie', price: 149000, oldPrice: 199000, img: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&h=300&fit=crop&crop=center', badge: 'Audio' },
+                { name: 'Clavier Mécanique RGB', desc: 'Switches rouges, N-Key rollover, rétroéclairage', price: 199000, oldPrice: 279000, img: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&h=300&fit=crop&crop=center', badge: 'Mécanique' },
+                { name: 'Support Téléphone', desc: 'Pour voiture, ajustable 360°, aimant puissant', price: 49000, oldPrice: 0, img: 'https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=400&h=300&fit=crop&crop=center', badge: 'Accessoire' },
+                { name: 'Chargeur Rapide 67W', desc: 'GaN, 3 ports USB-C, charge rapide PD/PPS', price: 89000, oldPrice: 129000, img: 'https://images.unsplash.com/photo-1731616103600-3fe7ccdc5a59?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y2hhcmdldXIlMjByYXBpZGUlMjA2NVd8ZW58MHx8MHx8fDA%3D', badge: '-31%' },
+                { name: 'Écran Portable 15.6"', desc: 'FHD 1080p, USB-C, HDMI, pour laptop', price: 349000, oldPrice: 499000, img: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=400&h=300&fit=crop&crop=center', badge: 'Écran' },
+                { name: 'Webcam 4K Pro', desc: '4K Ultra HD, micro intégré, autofocus', price: 159000, oldPrice: 219000, img: 'https://images.unsplash.com/photo-1623949556303-b0d17d198863?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8d2ViY2FtfGVufDB8fDB8fHww', badge: 'Streaming' },
+                { name: 'Batterie Externe 50000mAh', desc: 'Charge rapide, 4 ports USB, LED display', price: 199000, oldPrice: 279000, img: 'https://images.unsplash.com/photo-1585995603413-eb35b5f4a50b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8YWNjZXNzb2lyZSUyMGluZm9ybWF0aXF1ZSUyMGJhdHRlcmllJTIwZXh0ZXJuZXxlbnwwfHwwfHx8MA%3D%3D', badge: 'Gros format' },
+                { name: 'Câble USB-C 2m', desc: 'Charge rapide 100W, tressé, compatible tous appareils', price: 29000, oldPrice: 49000, img: 'https://images.unsplash.com/photo-1639675960002-2f414c58ed79?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8YWNjZXNzb2lyZSUyMGluZm9ybWF0aXF1ZSUyMGMlQzMlQTJibGUlMjB1c2J8ZW58MHx8MHx8fDA%3D', badge: '-41%' },
+                { name: 'Station d\'accueil USB-C', desc: '7 ports, HDMI, Ethernet, charge 100W', price: 129000, oldPrice: 189000, img: 'https://plus.unsplash.com/premium_photo-1760531834694-e133d4acff42?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8YWNjZXNzb2lyZSUyMGluZm9ybWF0aXF1ZSUyMHN0YXRpb24lMjBkJyUyMGFjY3VlaWwlMjB1c2ItY3xlbnwwfHwwfHx8MA%3D%3D', badge: 'Dock' },
+                { name: 'Souris Sans Fil MX', desc: 'Ergonomique, rechargeable, 3 appareils', price: 139000, oldPrice: 199000, img: 'https://images.unsplash.com/photo-1625750435936-f97e1748410b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YWNjZXNzb2lyZSUyMGluZm9ybWF0aXF1ZSUyMHNvdXJpcyUyMHNhbnMlMjBmaWwlMjBNWHxlbnwwfHwwfHx8MA%3D%3D', badge: 'Premium' },
+                { name: 'Tapis de Souris Gaming', desc: 'Grand format, RGB, surface lisse, antidérapant', price: 59000, oldPrice: 89000, img: 'https://plus.unsplash.com/premium_photo-1679177183775-75c2e0d0d209?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YWNjZXNzb2lyZSUyMGluZm9ybWF0aXF1ZSUyMHRhcGlzJTIwc291cmlzJTIwZ2FtaW5nfGVufDB8fDB8fHww', badge: 'Gaming' },
+                { name: 'Hub USB 3.0 4 ports', desc: '4 ports USB 3.0, transfert rapide, compact', price: 39000, oldPrice: 0, img: 'https://plus.unsplash.com/premium_photo-1761043248662-42f371ad31b4?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YWNjZXNzb2lyZSUyMGluZm9ybWF0aXF1ZSUyMGh1YiUyMHVzYiUyMDMuMCUyMDR8ZW58MHx8MHx8fDA%3D', badge: 'Compact' }
+            ]
+        };
+
+        // ===== FONCTIONS =====
+        function renderProductCard(product) {
+            return `
+                <div class="product-card">
+                    <img src="${product.img}" alt="${product.name}">
+                    <span class="badge-offre"><i class="fas fa-bolt"></i> ${product.badge}</span>
+                    <h3>${product.name}</h3>
+                    <div class="desc">${product.desc}</div>
+                    <div class="price">${product.price.toLocaleString()} Ar ${product.oldPrice ? `<span class="old-price">${product.oldPrice.toLocaleString()} Ar</span>` : ''}</div>
+                    <div class="actions">
+                        <button class="btn btn-primary btn-sm" onclick="addToCart('${product.name}', ${product.price})"><i class="fas fa-cart-plus"></i> Ajouter</button>
+                        <button class="btn btn-outline btn-sm" onclick="quickBuy('${product.name}', ${product.price})"><i class="fas fa-bolt"></i> Acheter</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAllProducts() {
+            // Accueil - seulement 4 extraits par catégorie
+            document.getElementById('accueil-phones').innerHTML = allProducts.phones.slice(0, 4).map(p => renderProductCard(p)).join('');
+            document.getElementById('accueil-laptops').innerHTML = allProducts.laptops.slice(0, 4).map(p => renderProductCard(p)).join('');
+            document.getElementById('accueil-accessories').innerHTML = allProducts.accessories.slice(0, 4).map(p => renderProductCard(p)).join('');
+
+            // Pages complètes
+            document.getElementById('phones-grid').innerHTML = allProducts.phones.map(p => renderProductCard(p)).join('');
+            document.getElementById('laptops-grid').innerHTML = allProducts.laptops.map(p => renderProductCard(p)).join('');
+            document.getElementById('accessories-grid').innerHTML = allProducts.accessories.map(p => renderProductCard(p)).join('');
+        }
+
+        // ===== BARRE DE RECHERCHE =====
+        function searchProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            if (query === '') {
+                // Revenir à l'affichage normal
+                showSection('accueil');
+                renderAllProducts();
+                return;
+            }
+
+            // Rechercher dans tous les produits
+            const results = [];
+            for (const category in allProducts) {
+                const matches = allProducts[category].filter(p =>
+                    p.name.toLowerCase().includes(query) ||
+                    p.desc.toLowerCase().includes(query)
+                );
+                results.push(...matches);
+            }
+
+            if (results.length === 0) {
+                document.querySelectorAll('.page-section').forEach(s => s.classList.add('hidden'));
+                document.getElementById('accueil').classList.remove('hidden');
+                document.getElementById('accueil-phones').innerHTML = '<div class="no-results"><i class="fas fa-search" style="font-size:2rem;color:#666;"></i><br><br>Aucun produit trouvé pour "<strong>' + query + '</strong>"</div>';
+                document.getElementById('accueil-laptops').innerHTML = '';
+                document.getElementById('accueil-accessories').innerHTML = '';
+                document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+                document.querySelector('.nav-links a:first-child').classList.add('active');
+            } else {
+                document.querySelectorAll('.page-section').forEach(s => s.classList.add('hidden'));
+                document.getElementById('accueil').classList.remove('hidden');
+                document.getElementById('accueil-phones').innerHTML = results.map(p => renderProductCard(p)).join('');
+                document.getElementById('accueil-laptops').innerHTML = '';
+                document.getElementById('accueil-accessories').innerHTML = '';
+                document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+                document.querySelector('.nav-links a:first-child').classList.add('active');
+            }
+        }
+
+        // ===== NAVIGATION =====
+        function showSection(sectionId) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(sectionId).classList.remove('hidden');
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            const links = document.querySelectorAll('.nav-links a');
+            const map = { accueil: 0, phones: 1, laptops: 2, accessories: 3, orders: 4, cart: 5 };
+            if (map[sectionId] !== undefined) links[map[sectionId]].classList.add('active');
+            window.scrollTo(0, 0);
+            // Réinitialiser la recherche
+            document.getElementById('searchInput').value = '';
+            renderAllProducts();
+        }
+
+        // ===== PANIER =====
+        let cart = [];
+
+        function addToCart(productName, price) {
+            const existing = cart.find(item => item.name === productName);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ name: productName, price: price, quantity: 1 });
+            }
+            renderCart();
+            alert(`✅ ${productName} ajouté au panier !`);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            renderCart();
+        }
+
+        function clearCart() {
+            if (cart.length === 0) return alert('Panier déjà vide.');
+            if (confirm('Vider le panier ?')) {
+                cart = [];
+                renderCart();
+            }
+        }
+
+        function quickBuy(productName, price) {
+            if (confirm(`Acheter ${productName} immédiatement ?`)) {
+                const orderRef = 'CMD-' + String(Math.floor(Math.random() * 9000) + 1000);
+                const ordersList = document.getElementById('orders-list');
+                const newOrder = document.createElement('div');
+                newOrder.className = 'order';
+                newOrder.innerHTML = `
+                    <span><i class="fas fa-box" style="margin-right:8px;"></i> #${orderRef} · ${productName}</span>
+                    <span><strong>${price.toLocaleString()} Ar</strong> · <span style="color:#8bc34a;">commandée</span></span>
+                `;
+                ordersList.prepend(newOrder);
+                alert(`✅ Commande #${orderRef} validée !\nUn email de confirmation a été envoyé à ndpmada@gmail.com\nLivraison gratuite.`);
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Votre panier est vide.');
+                return;
+            }
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const orderRef = 'CMD-' + String(Math.floor(Math.random() * 9000) + 1000);
+            const ordersList = document.getElementById('orders-list');
+            const newOrder = document.createElement('div');
+            newOrder.className = 'order';
+            const itemsSummary = cart.map(i => i.name).join(' + ');
+            newOrder.innerHTML = `
+                <span><i class="fas fa-box" style="margin-right:8px;"></i> #${orderRef} · ${itemsSummary}</span>
+                <span><strong>${total.toLocaleString()} Ar</strong> · <span style="color:#8bc34a;">commandée</span></span>
+            `;
+            ordersList.prepend(newOrder);
+
+            cart = [];
+            renderCart();
+            alert(`✅ Commande #${orderRef} validée !\nUn email de confirmation a été envoyé à ndpmada@gmail.com\nLivraison gratuite.`);
+            showSection('orders');
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const totalSpan = document.getElementById('total-price');
+            const countSpan = document.getElementById('cart-count');
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p style="color:#666; text-align:center; padding:0.5rem 0;">Votre panier est vide.</p>`;
+                totalSpan.textContent = '0';
+                countSpan.textContent = '0';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            let count = 0;
+            cart.forEach((item, index) => {
+                total += item.price * item.quantity;
+                count += item.quantity;
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <i class="fas fa-cube"></i>
+                            <span><strong>${item.name}</strong> (x${item.quantity})</span>
+                        </div>
+                        <div>
+                            <span style="font-weight:600; color:#d4a373;">${(item.price * item.quantity).toLocaleString()} Ar</span>
+                            <button class="btn btn-sm btn-danger" style="margin-left:12px;" onclick="removeFromCart(${index})"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            totalSpan.textContent = total.toLocaleString();
+            countSpan.textContent = count;
+        }
+
+        // ===== INITIALISATION =====
+        renderAllProducts();
+        renderCart();
+    </script>
+
+</body>
+</html>
